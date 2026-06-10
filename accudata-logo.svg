@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" width="320" height="90" role="img" aria-label="AccuData Services">
+  <title>AccuData Services</title>
+  <desc>AccuData Services logo — dot grid icon with wordmark</desc>
+
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,700&amp;family=Plus+Jakarta+Sans:wght@500;600&amp;display=swap');
+    </style>
+  </defs>
+
+  <!-- Background pill -->
+  <rect width="320" height="90" rx="10" fill="#2A5C3E"/>
+
+  <!-- Dot grid icon (3×3 diagonal pattern) -->
+  <g transform="translate(18, 22)">
+    <!-- Row 1 -->
+    <circle cx="0"  cy="0"  r="4.5" fill="#D4943A"/>
+    <circle cx="17" cy="0"  r="4.5" fill="rgba(253,250,246,0.4)"/>
+    <circle cx="34" cy="0"  r="4.5" fill="rgba(253,250,246,0.4)"/>
+    <!-- Row 2 -->
+    <circle cx="0"  cy="17" r="4.5" fill="rgba(253,250,246,0.4)"/>
+    <circle cx="17" cy="17" r="4.5" fill="#D4943A"/>
+    <circle cx="34" cy="17" r="4.5" fill="rgba(253,250,246,0.4)"/>
+    <!-- Row 3 -->
+    <circle cx="0"  cy="34" r="4.5" fill="rgba(253,250,246,0.4)"/>
+    <circle cx="17" cy="34" r="4.5" fill="rgba(253,250,246,0.4)"/>
+    <circle cx="34" cy="34" r="4.5" fill="#D4943A"/>
+    <!-- Diagonal connector -->
+    <line x1="0" y1="0" x2="34" y2="34" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+  </g>
+
+  <!-- Vertical divider -->
+  <rect x="72" y="18" width="1" height="54" rx="0.5" fill="rgba(255,255,255,0.15)"/>
+
+  <!-- Wordmark: Accu (white) + Data (amber italic) -->
+  <text x="84" y="55" font-family="'Fraunces', Georgia, serif" font-size="36" font-weight="700" fill="#FDFAF6">Accu</text>
+  <text x="176" y="55" font-family="'Fraunces', Georgia, serif" font-size="36" font-weight="700" font-style="italic" fill="#E8B95A">Data</text>
+
+  <!-- Services label -->
+  <text x="84" y="72" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="600" letter-spacing="0.18em" fill="rgba(253,250,246,0.45)">SERVICES</text>
+
+  <!-- Subtle rule under tagline -->
+  <rect x="84" y="78" width="178" height="1" rx="0.5" fill="rgba(255,255,255,0.1)"/>
+</svg>

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AccuData – Precision Data Entry & Digital Documentation</title>
+<meta name="description" content="AccuData provides cost-effective, high-accuracy data entry, cleaning, conversion and AI-ready dataset preparation services for businesses across India."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#080e1c;
+  --navy2:#0d1528;
+  --navy3:#111e38;
+  --teal:#00e5c3;
+  --teal-dim:#00b89d;
+  --teal-glow:rgba(0,229,195,0.12);
+  --teal-border:rgba(0,229,195,0.25);
+  --white:#f0f4ff;
+  --white-dim:#8a97b5;
+  --white-faint:rgba(240,244,255,0.06);
+  --border:rgba(240,244,255,0.08);
+  --border-hover:rgba(0,229,195,0.3);
+  --ff-head:'Syne',sans-serif;
+  --ff-body:'DM Sans',sans-serif;
+  --max:1200px;
+  --radius:12px;
+  --radius-lg:20px;
+  --transition:0.3s cubic-bezier(0.4,0,0.2,1);
+}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--white);font-family:var(--ff-body);font-size:16px;line-height:1.7;overflow-x:hidden}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--navy2)}
+::-webkit-scrollbar-thumb{background:var(--teal-dim);border-radius:3px}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 2rem;height:68px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,14,28,0.85);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);transition:var(--transition)}
+.nav-logo{font-family:var(--ff-head);font-size:1.4rem;font-weight:800;color:var(--white);text-decoration:none;letter-spacing:-0.02em}
+.nav-logo span{color:var(--teal)}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+.nav-links a{color:var(--white-dim);text-decoration:none;font-size:0.875rem;font-weight:500;letter-spacing:0.02em;transition:color var(--transition)}
+.nav-links a:hover{color:var(--teal)}
+.nav-cta{padding:0.5rem 1.25rem;background:var(--teal);color:var(--navy);border-radius:8px;font-weight:600;font-size:0.875rem;text-decoration:none;transition:var(--transition)}
+.nav-cta:hover{background:#00ffd9;color:var(--navy)}
+.nav-mobile-btn{display:none;background:none;border:none;cursor:pointer;color:var(--white);font-size:1.5rem;line-height:1}
+.nav-mobile-open .nav-links-wrap{display:flex!important}
+
+/* ─── HERO ─── */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:100px 2rem 80px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:0.6}
+.hero-glow{position:absolute;top:-200px;right:-100px;width:700px;height:700px;background:radial-gradient(circle,rgba(0,229,195,0.07) 0%,transparent 70%);pointer-events:none}
+.hero-glow2{position:absolute;bottom:-100px;left:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(0,100,255,0.05) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:var(--max);margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;padding:0.375rem 0.875rem;border:1px solid var(--teal-border);background:var(--teal-glow);border-radius:100px;font-size:0.8rem;font-weight:500;color:var(--teal);margin-bottom:1.5rem;letter-spacing:0.05em}
+.hero-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+.hero h1{font-family:var(--ff-head);font-size:clamp(2.5rem,5vw,3.8rem);font-weight:800;line-height:1.1;letter-spacing:-0.03em;margin-bottom:1.5rem}
+.hero h1 .accent{color:var(--teal)}
+.hero-sub{font-size:1.1rem;color:var(--white-dim);max-width:500px;line-height:1.8;margin-bottom:2.5rem}
+.hero-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.btn-primary{padding:0.875rem 2rem;background:var(--teal);color:var(--navy);border-radius:10px;font-weight:700;font-size:0.95rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:var(--transition);font-family:var(--ff-body)}
+.btn-primary:hover{background:#00ffd9;transform:translateY(-2px)}
+.btn-outline{padding:0.875rem 2rem;background:transparent;color:var(--white);border:1px solid var(--border-hover);border-radius:10px;font-weight:600;font-size:0.95rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:var(--transition)}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-glow)}
+.hero-visual{position:relative}
+.data-card{background:var(--navy3);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.data-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem}
+.data-card-title{font-family:var(--ff-head);font-size:0.8rem;font-weight:600;letter-spacing:0.1em;color:var(--teal);text-transform:uppercase}
+.data-status{display:flex;align-items:center;gap:0.4rem;font-size:0.75rem;color:#00e59b}
+.data-status::before{content:'';width:6px;height:6px;background:#00e59b;border-radius:50%;animation:pulse 2s infinite}
+.data-rows{display:flex;flex-direction:column;gap:0.5rem}
+.data-row{display:flex;gap:0.75rem;align-items:center;padding:0.5rem 0.75rem;background:var(--white-faint);border-radius:8px;font-size:0.8rem}
+.data-row-id{color:var(--teal);font-family:monospace;min-width:48px}
+.data-row-content{flex:1;color:var(--white-dim)}
+.data-row-tag{padding:0.2rem 0.5rem;border-radius:4px;font-size:0.7rem;font-weight:600;background:rgba(0,229,195,0.15);color:var(--teal)}
+.data-row-tag.done{background:rgba(0,229,128,0.15);color:#00e580}
+.data-row-tag.proc{background:rgba(255,180,0,0.15);color:#ffb400}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.h-stat{text-align:center;padding:0.875rem;background:var(--white-faint);border:1px solid var(--border);border-radius:var(--radius)}
+.h-stat-num{font-family:var(--ff-head);font-size:1.6rem;font-weight:800;color:var(--teal)}
+.h-stat-lbl{font-size:0.72rem;color:var(--white-dim);letter-spacing:0.05em;text-transform:uppercase}
+.floating-chip{position:absolute;background:var(--navy3);border:1px solid var(--border);border-radius:100px;padding:0.5rem 1rem;font-size:0.78rem;display:flex;align-items:center;gap:0.4rem;color:var(--white-dim);white-space:nowrap}
+.floating-chip.c1{top:-20px;right:-30px;animation:float 5s ease-in-out infinite 1s}
+.floating-chip.c2{bottom:-10px;left:-20px;animation:float 5s ease-in-out infinite 2s}
+.chip-dot{width:8px;height:8px;border-radius:50%}
+.chip-dot.teal{background:var(--teal)}
+.chip-dot.blue{background:#4a9eff}
+
+/* ─── SECTION SHARED ─── */
+section{padding:100px 2rem}
+.section-inner{max-width:var(--max);margin:0 auto}
+.section-label{font-size:0.78rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);margin-bottom:0.75rem}
+.section-title{font-family:var(--ff-head);font-size:clamp(2rem,4vw,2.8rem);font-weight:800;line-height:1.15;letter-spacing:-0.025em;margin-bottom:1rem}
+.section-sub{font-size:1.05rem;color:var(--white-dim);max-width:600px;line-height:1.8}
+.section-head{margin-bottom:4rem}
+.section-head.center{text-align:center}
+.section-head.center .section-sub{margin:0 auto}
+
+/* ─── SERVICES ─── */
+.services{background:var(--navy)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.service-card{background:var(--navy3);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;position:relative;overflow:hidden;transition:var(--transition);cursor:default}
+.service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--teal-glow),transparent);opacity:0;transition:var(--transition);pointer-events:none}
+.service-card:hover{border-color:var(--border-hover);transform:translateY(-4px)}
+.service-card:hover::before{opacity:1}
+.service-icon{width:52px;height:52px;border-radius:12px;background:var(--teal-glow);border:1px solid var(--teal-border);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem}
+.service-icon svg{width:24px;height:24px;stroke:var(--teal);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.service-card h3{font-family:var(--ff-head);font-size:1.1rem;font-weight:700;margin-bottom:0.75rem;letter-spacing:-0.01em}
+.service-card p{font-size:0.9rem;color:var(--white-dim);line-height:1.75}
+.service-tag{display:inline-block;margin-top:1.25rem;padding:0.3rem 0.75rem;background:var(--teal-glow);border:1px solid var(--teal-border);border-radius:100px;font-size:0.75rem;font-weight:600;color:var(--teal);letter-spacing:0.04em}
+.service-tag.future{background:rgba(74,158,255,0.1);border-color:rgba(74,158,255,0.25);color:#4a9eff}
+.service-card .card-num{position:absolute;top:1.5rem;right:1.5rem;font-family:var(--ff-head);font-size:2.5rem;font-weight:800;color:rgba(240,244,255,0.04);line-height:1}
+
+/* ─── WHY ACCUDATA ─── */
+.why{background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.why-left .section-sub{margin-bottom:2.5rem}
+.why-pillars{display:flex;flex-direction:column;gap:1.25rem}
+.pillar{display:flex;gap:1rem;align-items:flex-start;padding:1.25rem;background:var(--white-faint);border:1px solid var(--border);border-radius:var(--radius);transition:var(--transition)}
+.pillar:hover{border-color:var(--border-hover);background:var(--teal-glow)}
+.pillar-icon{width:40px;height:40px;min-width:40px;border-radius:8px;background:var(--teal-glow);border:1px solid var(--teal-border);display:flex;align-items:center;justify-content:center}
+.pillar-icon svg{width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pillar-title{font-family:var(--ff-head);font-size:0.95rem;font-weight:700;margin-bottom:0.25rem}
+.pillar-desc{font-size:0.85rem;color:var(--white-dim);line-height:1.6}
+.why-right{position:relative}
+.accuracy-ring{position:relative;width:280px;height:280px;margin:0 auto 2rem}
+.ring-svg{width:280px;height:280px}
+.ring-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.ring-pct{font-family:var(--ff-head);font-size:3rem;font-weight:800;color:var(--teal);line-height:1}
+.ring-label{font-size:0.8rem;color:var(--white-dim);letter-spacing:0.08em;text-transform:uppercase}
+.why-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.w-metric{text-align:center;padding:1rem;background:var(--white-faint);border:1px solid var(--border);border-radius:var(--radius)}
+.w-metric-num{font-family:var(--ff-head);font-size:1.6rem;font-weight:800;color:var(--white);margin-bottom:0.2rem}
+.w-metric-lbl{font-size:0.75rem;color:var(--white-dim);letter-spacing:0.04em}
+
+/* ─── PROCESS ─── */
+.process{background:var(--navy2)}
+.process-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;position:relative}
+.process-steps::before{content:'';position:absolute;top:36px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--teal-border),var(--teal-border),transparent);pointer-events:none}
+.process-step{text-align:center;padding:1rem 1.5rem;position:relative;z-index:1}
+.step-num{width:72px;height:72px;border-radius:50%;background:var(--navy);border:2px solid var(--teal-border);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;position:relative;transition:var(--transition)}
+.step-num::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px solid transparent;background:linear-gradient(var(--navy),var(--navy)) padding-box,linear-gradient(135deg,var(--teal),transparent) border-box;opacity:0;transition:var(--transition)}
+.process-step:hover .step-num{border-color:var(--teal)}
+.process-step:hover .step-num::after{opacity:1}
+.step-num span{font-family:var(--ff-head);font-size:1.4rem;font-weight:800;color:var(--teal)}
+.step-title{font-family:var(--ff-head);font-size:0.95rem;font-weight:700;margin-bottom:0.5rem}
+.step-desc{font-size:0.82rem;color:var(--white-dim);line-height:1.6}
+
+/* ─── INDUSTRIES ─── */
+.industries{background:var(--navy)}
+.ind-chips{display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;margin-top:3rem}
+.ind-chip{padding:0.75rem 1.5rem;background:var(--navy3);border:1px solid var(--border);border-radius:100px;font-size:0.875rem;color:var(--white-dim);transition:var(--transition);cursor:default}
+.ind-chip:hover{border-color:var(--border-hover);color:var(--teal);background:var(--teal-glow)}
+
+/* ─── CTA ─── */
+.cta-section{background:var(--navy2);position:relative;overflow:hidden}
+.cta-bg-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;opacity:0.5}
+.cta-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(0,229,195,0.1) 0%,transparent 70%);pointer-events:none}
+.cta-inner{position:relative;z-index:2;text-align:center;max-width:680px;margin:0 auto}
+.cta-inner .section-title{margin-bottom:1rem}
+.cta-inner .section-sub{margin:0 auto 2.5rem}
+.cta-actions{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap}
+.cta-email{display:flex;align-items:center;gap:0.5rem;margin-top:1.5rem;color:var(--white-dim);font-size:0.875rem}
+.cta-email a{color:var(--teal);text-decoration:none;font-weight:600}
+.cta-email a:hover{text-decoration:underline}
+
+/* ─── FOOTER ─── */
+footer{background:var(--navy);border-top:1px solid var(--border);padding:3rem 2rem 2rem}
+.footer-inner{max-width:var(--max);margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand .nav-logo{display:block;margin-bottom:1rem;font-size:1.5rem}
+.footer-brand p{font-size:0.875rem;color:var(--white-dim);line-height:1.75;max-width:280px}
+.footer-domain{display:inline-block;margin-top:1rem;padding:0.4rem 0.875rem;background:var(--teal-glow);border:1px solid var(--teal-border);border-radius:8px;font-size:0.8rem;color:var(--teal);font-weight:600}
+.footer-col h4{font-family:var(--ff-head);font-size:0.8rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--white);margin-bottom:1.25rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.6rem}
+.footer-col a{color:var(--white-dim);text-decoration:none;font-size:0.875rem;transition:color var(--transition)}
+.footer-col a:hover{color:var(--teal)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:gap}
+.footer-bottom p{font-size:0.8rem;color:var(--white-dim)}
+.footer-bottom a{color:var(--teal);text-decoration:none}
+
+/* ─── ANIMATIONS ─── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:3rem}
+  .hero-visual{display:none}
+  .why-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .process-steps::before{display:none}
+}
+@media(max-width:640px){
+  nav .nav-links-wrap{display:none;position:absolute;top:68px;left:0;right:0;background:var(--navy2);border-bottom:1px solid var(--border);padding:1.5rem 2rem;flex-direction:column;gap:1.25rem}
+  .nav-links{flex-direction:column;align-items:flex-start;gap:0.75rem}
+  .nav-mobile-btn{display:block}
+  .footer-top{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:0.5rem;text-align:center}
+  .hero-stats{grid-template-columns:repeat(3,1fr)}
+  .why-metrics{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Accu<span>Data</span></a>
+  <button class="nav-mobile-btn" id="mobileBtn" aria-label="Toggle menu">&#9776;</button>
+  <div class="nav-links-wrap" id="navWrap">
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#industries">Industries</a></li>
+      <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">India's Precision Data Partner &nbsp;·&nbsp; www.accudata.in</div>
+      <h1>Data Entry &<br/>Digital Docs,<br/><span class="accent">Done Right.</span></h1>
+      <p class="hero-sub">AccuData delivers cost-effective, high-accuracy data management — from manual entry to AI-assisted workflows — so your business can focus on what matters most.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+          Get Free Consultation
+        </a>
+        <a href="#services" class="btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 8 16 12 12 16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          Explore Services
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div style="position:relative">
+        <div class="floating-chip c1"><span class="chip-dot teal"></span>99.8% Accuracy Rate</div>
+        <div class="data-card">
+          <div class="data-card-header">
+            <span class="data-card-title">Live Data Processing</span>
+            <span class="data-status">Processing</span>
+          </div>
+          <div class="data-rows">
+            <div class="data-row"><span class="data-row-id">#1042</span><span class="data-row-content">Client Invoice Records — Q4</span><span class="data-row-tag done">Done</span></div>
+            <div class="data-row"><span class="data-row-id">#1043</span><span class="data-row-content">Medical Forms — OCR Extract</span><span class="data-row-tag done">Done</span></div>
+            <div class="data-row"><span class="data-row-id">#1044</span><span class="data-row-content">Product Catalogue — PDF→Excel</span><span class="data-row-tag proc">Active</span></div>
+            <div class="data-row"><span class="data-row-id">#1045</span><span class="data-row-content">Survey Data — Clean & Format</span><span class="data-row-tag proc">Active</span></div>
+            <div class="data-row"><span class="data-row-id">#1046</span><span class="data-row-content">AI Training Dataset — Labels</span><span class="data-row-tag" style="background:rgba(74,158,255,0.12);color:#4a9eff">Queued</span></div>
+          </div>
+          <div class="hero-stats" style="margin-top:1.5rem">
+            <div class="h-stat"><div class="h-stat-num" id="cnt-records">0</div><div class="h-stat-lbl">Records Today</div></div>
+            <div class="h-stat"><div class="h-stat-num" id="cnt-accuracy">0%</div><div class="h-stat-lbl">Accuracy</div></div>
+            <div class="h-stat"><div class="h-stat-num" id="cnt-clients">0</div><div class="h-stat-lbl">Clients</div></div>
+          </div>
+        </div>
+        <div class="floating-chip c2"><span class="chip-dot blue"></span>AI-Assisted Workflows Active</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="section-head center reveal">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Our Core Services</h2>
+      <p class="section-sub">From raw data to structured intelligence — every service is built for precision, speed, and scale.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <span class="card-num">01</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3>Data Entry Services</h3>
+        <p>Manual and AI-assisted digital entry for all your business records — invoices, forms, catalogues, surveys, and more. Fast, accurate, and scalable.</p>
+        <span class="service-tag">Core Service</span>
+      </div>
+
+      <div class="service-card reveal reveal-delay-1">
+        <span class="card-num">02</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Data Cleaning & Formatting</h3>
+        <p>Remove duplicates, fix inconsistencies, standardise formats, and make your data analysis-ready. We handle messy data so you don't have to.</p>
+        <span class="service-tag">Core Service</span>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <span class="card-num">03</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        </div>
+        <h3>Data Conversion</h3>
+        <p>Seamlessly convert between PDFs, scanned images, Excel spreadsheets, and Word documents. Preserve structure, formatting, and data integrity throughout.</p>
+        <span class="service-tag">Core Service</span>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="card-num">04</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <h3>Image & Document Processing</h3>
+        <p>OCR-powered extraction from handwritten forms, scanned documents, receipts, and certificates. Turn paper into structured, searchable digital data.</p>
+        <span class="service-tag">Core Service</span>
+      </div>
+
+      <div class="service-card reveal reveal-delay-1">
+        <span class="card-num">05</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M8.46 8.46a5 5 0 0 0 0 7.07"/></svg>
+        </div>
+        <h3>Automated Workflow Management</h3>
+        <p>End-to-end automation using Claude Cowork and n8n. Reduce manual effort, eliminate errors, and build repeatable pipelines for your data operations.</p>
+        <span class="service-tag">Advanced</span>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <span class="card-num">06</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <h3>AI-Ready Dataset Preparation</h3>
+        <p>Structure, clean, and format raw data into high-quality training datasets for machine learning pipelines. We understand what AI models need to learn effectively.</p>
+        <span class="service-tag">Advanced</span>
+      </div>
+
+      <div class="service-card reveal" style="grid-column: span 1;">
+        <span class="card-num">07</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8h2m2 0h6"/><path d="M7 12h4m2 0h3"/></svg>
+        </div>
+        <h3>Data Annotation for AI/ML</h3>
+        <p>Image labelling, text classification, entity recognition, and bounding box annotation. Precision-tagged datasets that power the next generation of AI products.</p>
+        <span class="service-tag future">Coming Soon</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY ACCUDATA -->
+<section class="why" id="why">
+  <div class="section-inner">
+    <div class="why-grid">
+      <div class="why-left">
+        <div class="section-label reveal">Why AccuData</div>
+        <h2 class="section-title reveal">Accuracy Isn't a Feature.<br/>It's Our Commitment.</h2>
+        <p class="section-sub reveal">We combine human expertise with AI-assisted tools to deliver data services that are consistently precise, reliable, and delivered on time.</p>
+        <div class="why-pillars">
+          <div class="pillar reveal reveal-delay-1">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div>
+              <div class="pillar-title">99.8% Accuracy Guarantee</div>
+              <div class="pillar-desc">Every dataset goes through multi-layer quality checks before delivery. We stand by our numbers.</div>
+            </div>
+          </div>
+          <div class="pillar reveal reveal-delay-2">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="pillar-title">Fast Turnaround Times</div>
+              <div class="pillar-desc">Small batches in 24–48 hours. Large enterprise projects scoped and delivered on agreed timelines.</div>
+            </div>
+          </div>
+          <div class="pillar reveal reveal-delay-3">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <div class="pillar-title">Secure & Confidential</div>
+              <div class="pillar-desc">NDA-backed processes, encrypted file handling, and strict data governance protocols at every step.</div>
+            </div>
+          </div>
+          <div class="pillar reveal reveal-delay-4">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div>
+              <div class="pillar-title">Cost-Effective Pricing</div>
+              <div class="pillar-desc">Transparent per-record or project-based pricing. No hidden fees. Flexible plans for startups and enterprises alike.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-right reveal">
+        <div class="accuracy-ring">
+          <svg class="ring-svg" viewBox="0 0 280 280">
+            <circle cx="140" cy="140" r="120" fill="none" stroke="rgba(240,244,255,0.06)" stroke-width="18"/>
+            <circle cx="140" cy="140" r="120" fill="none" stroke="url(#tealGrad)" stroke-width="18" stroke-linecap="round"
+              stroke-dasharray="753.98" stroke-dashoffset="1.51" transform="rotate(-90 140 140)" id="accuracy-arc"/>
+            <defs>
+              <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00e5c3"/>
+                <stop offset="100%" stop-color="#4a9eff"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="ring-center">
+            <div class="ring-pct" id="ring-pct">99.8%</div>
+            <div class="ring-label">Accuracy</div>
+          </div>
+        </div>
+        <div class="why-metrics">
+          <div class="w-metric">
+            <div class="w-metric-num" id="cnt2-projects">500+</div>
+            <div class="w-metric-lbl">Projects</div>
+          </div>
+          <div class="w-metric">
+            <div class="w-metric-num">24hr</div>
+            <div class="w-metric-lbl">Avg Turnaround</div>
+          </div>
+          <div class="w-metric">
+            <div class="w-metric-num" id="cnt2-clients">150+</div>
+            <div class="w-metric-lbl">Clients Served</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-inner">
+    <div class="section-head center reveal">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">Simple. Fast. Reliable.</h2>
+      <p class="section-sub">Get started in minutes. Our streamlined process ensures zero friction from your first enquiry to final delivery.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-num"><span>01</span></div>
+        <div class="step-title">Share Your Requirements</div>
+        <p class="step-desc">Tell us about your data — type, volume, format, and deadlines. We'll assess and respond within a few hours.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-num"><span>02</span></div>
+        <div class="step-title">Get a Custom Quote</div>
+        <p class="step-desc">Receive a transparent, project-specific quote. No templates. No hidden charges. Just what you need.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-num"><span>03</span></div>
+        <div class="step-title">We Process Your Data</div>
+        <p class="step-desc">Our team begins work using the right mix of manual expertise and AI-assisted tools for your project type.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-num"><span>04</span></div>
+        <div class="step-title">Quality Assurance</div>
+        <p class="step-desc">Every output goes through a multi-stage review to ensure accuracy, consistency, and format compliance.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-4">
+        <div class="step-num"><span>05</span></div>
+        <div class="step-title">Delivery & Support</div>
+        <p class="step-desc">Receive your clean, structured data on time. We remain available for revisions and follow-up queries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="industries" id="industries">
+  <div class="section-inner">
+    <div class="section-head center reveal">
+      <div class="section-label">Who We Serve</div>
+      <h2 class="section-title">Built for Every Industry</h2>
+      <p class="section-sub">AccuData serves businesses of all sizes — from solo professionals to enterprise teams — across a wide range of sectors.</p>
+    </div>
+    <div class="ind-chips reveal">
+      <span class="ind-chip">Healthcare & Clinics</span>
+      <span class="ind-chip">E-Commerce & Retail</span>
+      <span class="ind-chip">Legal & Compliance</span>
+      <span class="ind-chip">Finance & Accounting</span>
+      <span class="ind-chip">Real Estate</span>
+      <span class="ind-chip">Education & EdTech</span>
+      <span class="ind-chip">Manufacturing</span>
+      <span class="ind-chip">Logistics & Supply Chain</span>
+      <span class="ind-chip">AI & ML Startups</span>
+      <span class="ind-chip">Government & NGOs</span>
+      <span class="ind-chip">Insurance</span>
+      <span class="ind-chip">Hospitality & Travel</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-bg-grid"></div>
+  <div class="cta-glow"></div>
+  <div class="section-inner">
+    <div class="cta-inner reveal">
+      <div class="section-label" style="text-align:center">Get Started Today</div>
+      <h2 class="section-title">Ready to Transform<br/>Your Data Operations?</h2>
+      <p class="section-sub">Let's discuss your data challenges. Get a free consultation and project estimate within 24 hours — no commitment required.</p>
+      <div class="cta-actions">
+        <a href="mailto:info@accudata.in" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Email Us Now
+        </a>
+        <a href="tel:+91" class="btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call Us
+        </a>
+      </div>
+      <div class="cta-email">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Visit us at <a href="https://www.accudata.in">www.accudata.in</a>&nbsp;·&nbsp;Write to <a href="mailto:info@accudata.in">info@accudata.in</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">Accu<span>Data</span></a>
+        <p>Data Entry & Digital Documentation solutions for businesses, startups, and professionals across India. Accurate. Affordable. Reliable.</p>
+        <span class="footer-domain">🌐 www.accudata.in</span>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Data Entry</a></li>
+          <li><a href="#services">Data Cleaning</a></li>
+          <li><a href="#services">Data Conversion</a></li>
+          <li><a href="#services">OCR Processing</a></li>
+          <li><a href="#services">Workflow Automation</a></li>
+          <li><a href="#services">AI Dataset Prep</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#why">About AccuData</a></li>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#industries">Industries</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:info@accudata.in">info@accudata.in</a></li>
+          <li><a href="https://www.accudata.in">www.accudata.in</a></li>
+          <li><a href="#contact">Get a Quote</a></li>
+          <li><a href="#contact">Free Consultation</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 AccuData Services. All rights reserved. &nbsp;·&nbsp; <a href="https://www.accudata.in">www.accudata.in</a></p>
+      <p>Built with precision. Powered by data.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Counter animation
+function animateCounter(el, target, suffix, duration) {
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) { start = target; clearInterval(timer); }
+    el.textContent = Math.floor(start) + suffix;
+  }, 16);
+}
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(r => observer.observe(r));
+
+// Start counters once hero is in view
+let heroCountersDone = false;
+const heroObs = new IntersectionObserver(() => {
+  if (!heroCountersDone) {
+    heroCountersDone = true;
+    animateCounter(document.getElementById('cnt-records'), 2847, '', 1800);
+    animateCounter(document.getElementById('cnt-accuracy'), 99, '%', 1600);
+    animateCounter(document.getElementById('cnt-clients'), 150, '+', 1400);
+  }
+}, { threshold: 0.3 });
+heroObs.observe(document.querySelector('.hero'));
+
+// Mobile nav toggle
+document.getElementById('mobileBtn').addEventListener('click', () => {
+  const wrap = document.getElementById('navWrap');
+  const isOpen = wrap.style.display === 'flex';
+  wrap.style.display = isOpen ? '' : 'flex';
+  wrap.style.flexDirection = isOpen ? '' : 'column';
+});
+
+// Close mobile nav on link click
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => {
+    const wrap = document.getElementById('navWrap');
+    if (window.innerWidth < 640) wrap.style.display = '';
+  });
+});
+</script>
+</body>
+</html>

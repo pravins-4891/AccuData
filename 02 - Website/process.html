@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Process — AccuData Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,400;1,9..144,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --cream:#F6F1E9; --cream2:#EDE7DC; --cream3:#E3DBCF;
+  --white:#FDFAF6; --ink:#1B1308; --ink-mid:#3D3020;
+  --ink-soft:#7A6A52; --ink-mute:#A8977E;
+  --green:#2A5C3E; --green-lt:#3D7A56; --green-bg:rgba(42,92,62,0.08);
+  --amber:#D4943A; --amber-lt:#E8B95A; --amber-bg:rgba(212,148,58,0.10);
+  --border:#D4C8B5; --border-dk:#B8A890;
+  --serif:'Fraunces',Georgia,serif; --sans:'Plus Jakarta Sans',sans-serif;
+  --shadow:0 2px 24px rgba(27,19,8,0.08);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 4rem;background:rgba(246,241,233,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.logo{font-family:var(--serif);font-weight:700;font-size:1.3rem;color:var(--ink);text-decoration:none;letter-spacing:-0.02em;}
+.logo em{font-style:italic;color:var(--green);}
+nav ul{display:flex;gap:2.5rem;list-style:none;align-items:center;}
+nav ul a{font-family:var(--sans);font-size:0.82rem;font-weight:500;color:var(--ink-soft);text-decoration:none;transition:color 0.2s;}
+nav ul a:hover,nav ul a.active{color:var(--green);font-weight:600;}
+.nav-cta{font-family:var(--sans);font-size:0.8rem;font-weight:600;color:var(--white);background:var(--green);padding:0.6rem 1.5rem;border-radius:100px;text-decoration:none;transition:background 0.2s,transform 0.15s;}
+.nav-cta:hover{background:var(--green-lt);transform:translateY(-1px);}
+.page-header{padding:9rem 4rem 5rem;background:var(--ink);position:relative;overflow:hidden;min-height:42vh;display:flex;align-items:flex-end;}
+.page-header::before{content:'PROCESS';position:absolute;bottom:-50px;left:-20px;font-family:var(--serif);font-size:15rem;font-weight:900;color:rgba(255,255,255,0.03);line-height:1;pointer-events:none;letter-spacing:-0.05em;white-space:nowrap;}
+.page-header-content{position:relative;z-index:1;}
+.page-header-eyebrow{font-family:var(--sans);font-size:0.72rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.75rem;}
+.page-header-eyebrow::before{content:'';width:32px;height:1px;background:var(--amber);}
+.page-header h1{font-family:var(--serif);font-size:clamp(3rem,5.5vw,5rem);font-weight:700;line-height:1.05;letter-spacing:-0.03em;color:var(--cream);}
+.page-header h1 em{font-style:italic;color:var(--amber-lt);}
+.page-header p{color:rgba(246,241,233,0.5);max-width:480px;line-height:1.85;margin-top:1.2rem;font-size:1rem;}
+section{position:relative;z-index:1;}
+.process{padding:7rem 4rem;background:var(--ink);position:relative;overflow:hidden;}
+.process::before{content:'HOW';position:absolute;top:-40px;left:-30px;font-family:var(--serif);font-size:22rem;font-weight:900;color:rgba(255,255,255,0.03);line-height:1;pointer-events:none;letter-spacing:-0.06em;}
+.process-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:5rem;flex-wrap:wrap;gap:2rem;}
+.process-head .section-eyebrow{color:var(--amber);font-family:var(--sans);font-size:0.72rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;display:flex;align-items:center;gap:0.75rem;margin-bottom:1.2rem;}
+.process-head .section-eyebrow::before{content:'';width:28px;height:2px;background:var(--amber);}
+.process-head h2{font-family:var(--serif);font-size:clamp(2.2rem,3.8vw,3.2rem);font-weight:700;letter-spacing:-0.03em;line-height:1.1;color:var(--cream);}
+.process-head h2 em{font-style:italic;color:var(--amber-lt);}
+.process-head p{color:rgba(246,241,233,0.45);font-size:0.88rem;max-width:280px;line-height:1.7;}
+.steps-h{display:grid;grid-template-columns:repeat(5,1fr);position:relative;}
+.steps-h::before{content:'';position:absolute;top:28px;left:calc(10% + 14px);right:calc(10% + 14px);height:1px;background:repeating-linear-gradient(90deg,var(--amber) 0,var(--amber) 6px,transparent 6px,transparent 16px);opacity:0.35;}
+.step-v{padding:0 1.2rem;position:relative;}
+.step-circle{width:56px;height:56px;border-radius:50%;border:2px solid rgba(212,148,58,0.3);background:rgba(212,148,58,0.07);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-family:var(--serif);font-size:1.1rem;font-weight:700;color:var(--amber-lt);position:relative;z-index:1;transition:background 0.3s,border-color 0.3s;}
+.step-v:hover .step-circle{background:rgba(212,148,58,0.18);border-color:var(--amber);}
+.step-v-title{font-family:var(--serif);font-size:0.92rem;font-weight:700;color:var(--cream);text-align:center;margin-bottom:0.5rem;}
+.step-v-text{font-size:0.78rem;color:rgba(246,241,233,0.45);text-align:center;line-height:1.65;}
+/* Expanded step detail below */
+.steps-detail{margin-top:5rem;display:flex;flex-direction:column;gap:1px;}
+.step-detail-row{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);padding:2rem 2.5rem;display:grid;grid-template-columns:80px 1fr auto;gap:2rem;align-items:center;transition:background 0.2s;}
+.step-detail-row:first-child{border-radius:12px 12px 0 0;}
+.step-detail-row:last-child{border-radius:0 0 12px 12px;}
+.step-detail-row:hover{background:rgba(255,255,255,0.05);}
+.sd-num{font-family:var(--serif);font-size:2.5rem;font-weight:700;color:rgba(212,148,58,0.35);letter-spacing:-0.05em;line-height:1;}
+.sd-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--cream);margin-bottom:0.4rem;}
+.sd-text{font-size:0.84rem;color:rgba(246,241,233,0.5);line-height:1.7;}
+.sd-time{font-family:var(--sans);font-size:0.72rem;font-weight:600;color:rgba(212,148,58,0.7);letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap;}
+.page-cta{background:var(--amber);padding:4rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;}
+.page-cta-text p{font-family:var(--serif);font-size:1.8rem;font-weight:700;color:var(--ink);letter-spacing:-0.02em;line-height:1.15;}
+.page-cta-text p em{font-style:italic;color:var(--green);}
+.btn-green{font-family:var(--sans);font-size:0.85rem;font-weight:600;color:var(--white);background:var(--green);padding:1rem 2.2rem;border-radius:100px;text-decoration:none;white-space:nowrap;transition:background 0.2s,transform 0.15s;display:inline-block;}
+.btn-green:hover{background:var(--green-lt);transform:translateY(-2px);}
+footer{background:var(--ink);padding:3.5rem 4rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2rem;position:relative;z-index:1;}
+.f-logo{font-family:var(--serif);font-size:1.2rem;font-weight:700;color:var(--cream);text-decoration:none;letter-spacing:-0.02em;}
+.f-logo em{font-style:italic;color:var(--amber-lt);}
+.f-tagline{font-size:0.78rem;color:rgba(246,241,233,0.35);margin-top:0.3rem;}
+.f-links{display:flex;gap:2rem;}
+.f-links a{font-size:0.8rem;color:rgba(246,241,233,0.45);text-decoration:none;transition:color 0.2s;}
+.f-links a:hover{color:var(--amber-lt);}
+.f-copy{font-size:0.75rem;color:rgba(246,241,233,0.3);text-align:right;}
+.f-copy span{color:var(--amber-lt);}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.75s ease,transform 0.75s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:var(--cream2);}::-webkit-scrollbar-thumb{background:var(--border-dk);border-radius:3px;}::-webkit-scrollbar-thumb:hover{background:var(--green);}
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}nav ul{display:none;}
+  .process{padding:4rem 1.5rem;}
+  .steps-h{grid-template-columns:1fr 1fr;gap:2rem;}
+  .steps-h::before{display:none;}
+  .steps-detail{display:none;}
+  .page-header{padding:7rem 1.5rem 3rem;}
+  .page-cta{padding:3rem 1.5rem;flex-direction:column;align-items:flex-start;}
+  footer{grid-template-columns:1fr;padding:2.5rem 1.5rem;}
+  .f-copy{text-align:left;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Accu<em>Data</em> Services</a>
+  <ul>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="why.html">Why Us</a></li>
+    <li><a href="process.html" class="active">Process</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Get a Quote</a>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-content">
+    <div class="page-header-eyebrow">How It Works</div>
+    <h1>From Brief to <em>Delivery</em><br>in 5 Steps</h1>
+    <p>A transparent process designed for clarity and confidence at every stage.</p>
+  </div>
+</div>
+
+<section class="process">
+  <div class="process-head reveal">
+    <div>
+      <div class="section-eyebrow">The Process</div>
+      <h2>Simple, Transparent, <em>Repeatable.</em></h2>
+    </div>
+    <p>Every project follows the same five-step flow — so you always know where your data is.</p>
+  </div>
+  <div class="steps-h reveal">
+    <div class="step-v"><div class="step-circle">01</div><div class="step-v-title">Submit Your Brief</div><p class="step-v-text">Share files, volume, format preferences, and your deadline with us.</p></div>
+    <div class="step-v"><div class="step-circle">02</div><div class="step-v-title">Scope & Quote</div><p class="step-v-text">We assess complexity and send a transparent quote within 2–4 hours.</p></div>
+    <div class="step-v"><div class="step-circle">03</div><div class="step-v-title">Processing Begins</div><p class="step-v-text">Our AI-assisted pipeline starts — with human checkpoints throughout.</p></div>
+    <div class="step-v"><div class="step-circle">04</div><div class="step-v-title">QA Validation</div><p class="step-v-text">Data is validated against accuracy benchmarks before any delivery.</p></div>
+    <div class="step-v"><div class="step-circle">05</div><div class="step-v-title">Clean Delivery</div><p class="step-v-text">You receive final output in your format, with a quality report attached.</p></div>
+  </div>
+  <div class="steps-detail reveal">
+    <div class="step-detail-row">
+      <div class="sd-num">01</div>
+      <div><div class="sd-title">Submit Your Brief</div><div class="sd-text">Share your source files, expected record volume, desired output format, and deadline. The more context you give us, the more accurate our quote and timeline estimate will be. We accept files via email, secure upload, or shared drive.</div></div>
+      <div class="sd-time">Day 1</div>
+    </div>
+    <div class="step-detail-row">
+      <div class="sd-num">02</div>
+      <div><div class="sd-title">Scope & Quote</div><div class="sd-text">We review your files and respond within 2–4 hours with a transparent, itemised quote — covering per-record or per-page pricing, estimated turnaround, and any data quality flags we spotted upfront.</div></div>
+      <div class="sd-time">Day 1–2</div>
+    </div>
+    <div class="step-detail-row">
+      <div class="sd-num">03</div>
+      <div><div class="sd-title">Processing Begins</div><div class="sd-text">Once approved, our AI-assisted pipeline starts processing your data. Human operators monitor each stage, handle edge cases, and ensure nothing slips through the cracks. You receive a progress update at key milestones.</div></div>
+      <div class="sd-time">Day 2–4</div>
+    </div>
+    <div class="step-detail-row">
+      <div class="sd-num">04</div>
+      <div><div class="sd-title">QA Validation</div><div class="sd-text">Before any delivery, your data is passed through a multi-point accuracy check — field completeness, formatting consistency, duplicate detection, and cross-validation against source materials. Only clean data moves forward.</div></div>
+      <div class="sd-time">Day 4–5</div>
+    </div>
+    <div class="step-detail-row">
+      <div class="sd-num">05</div>
+      <div><div class="sd-title">Clean Delivery</div><div class="sd-text">You receive the final dataset in your preferred format (Excel, CSV, JSON, or custom), alongside a quality report summarising field accuracy, record counts, and any flagged exceptions. One free revision round included.</div></div>
+      <div class="sd-time">Day 5</div>
+    </div>
+  </div>
+</section>
+
+<div class="page-cta">
+  <div class="page-cta-text"><p>Ready to start your <em>first project?</em></p></div>
+  <a href="contact.html" class="btn-green">Submit Your Brief →</a>
+</div>
+
+<footer>
+  <div><a href="index.html" class="f-logo">Accu<em>Data</em> Services</a><div class="f-tagline">Precision data management for modern business.</div></div>
+  <div class="f-links"><a href="about.html">About</a><a href="services.html">Services</a><a href="why.html">Why Us</a><a href="process.html">Process</a><a href="contact.html">Contact</a></div>
+  <div class="f-copy">© 2025 <span>AccuData Services</span>.<br>All rights reserved.</div>
+</footer>
+
+<script>
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver((entries)=>{entries.forEach((entry,i)=>{if(entry.isIntersecting){setTimeout(()=>entry.target.classList.add('visible'),i*90);obs.unobserve(entry.target);}});},{threshold:0.07});
+reveals.forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

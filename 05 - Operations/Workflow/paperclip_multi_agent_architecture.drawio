@@ -1,0 +1,131 @@
+<mxfile host="app.diagrams.net" modified="2026-05-24T13:30:00.000Z" agent="ChatGPT" version="24.7.17">
+  <diagram id="paperclip-multi-agent-architecture" name="Paperclip Multi-Agent Architecture">
+    <mxGraphModel dx="1920" dy="1080" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- User -->
+        <mxCell id="user" value="Business Admin&#xa;- Configure Services&#xa;- Monitor Bids&#xa;- Review Contracts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="20" y="300" width="220" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- Claude -->
+        <mxCell id="claude" value="Claude Code Orchestrator&#xa;&#xa;- Agent Coordination&#xa;- Workflow Scheduling&#xa;- Prompt Management&#xa;- Decision Routing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="280" width="260" height="160" as="geometry"/>
+        </mxCell>
+
+        <!-- Paperclip Main -->
+        <mxCell id="paperclip" value="Paperclip Browser Automation Framework" style="swimlane;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="120" width="560" height="580" as="geometry"/>
+        </mxCell>
+
+        <!-- Agents -->
+        <mxCell id="agent1" value="Login Agent&#xa;- MFA Handling&#xa;- Session Management&#xa;- Cookie Storage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="paperclip">
+          <mxGeometry x="20" y="40" width="220" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="agent2" value="Job Discovery Agent&#xa;- Scan Projects&#xa;- Keyword Matching&#xa;- Opportunity Filtering" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="paperclip">
+          <mxGeometry x="300" y="40" width="220" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="agent3" value="Proposal Generation Agent&#xa;- AI Proposal Creation&#xa;- Dynamic Pricing&#xa;- Custom Cover Letters" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="paperclip">
+          <mxGeometry x="20" y="170" width="220" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="agent4" value="Bid Submission Agent&#xa;- Auto Bid Submission&#xa;- Form Filling&#xa;- Attachment Uploads" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="paperclip">
+          <mxGeometry x="300" y="170" width="220" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="agent5" value="Communication Agent&#xa;- Client Messaging&#xa;- Follow-ups&#xa;- Interview Scheduling" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="paperclip">
+          <mxGeometry x="20" y="300" width="220" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="agent6" value="Reputation Monitoring Agent&#xa;- Rating Monitoring&#xa;- Profile Health&#xa;- Compliance Checks" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="paperclip">
+          <mxGeometry x="300" y="300" width="220" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="agent7" value="Analytics Agent&#xa;- Success Rate&#xa;- ROI Tracking&#xa;- Platform Insights" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="paperclip">
+          <mxGeometry x="20" y="430" width="220" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="agent8" value="Scheduler Agent&#xa;- Retry Logic&#xa;- Queue Management&#xa;- Parallel Execution" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="paperclip">
+          <mxGeometry x="300" y="430" width="220" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- AI Engine -->
+        <mxCell id="ai" value="AI Decision Engine&#xa;&#xa;- Bid Scoring&#xa;- Pricing Strategy&#xa;- Proposal Optimization&#xa;- Risk Detection" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="260" width="280" height="180" as="geometry"/>
+        </mxCell>
+
+        <!-- DB -->
+        <mxCell id="db" value="Central Knowledge Base&#xa;&#xa;- Templates&#xa;- Credentials Vault&#xa;- Client History&#xa;- Audit Logs" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="520" width="250" height="140" as="geometry"/>
+        </mxCell>
+
+        <!-- Platforms -->
+        <mxCell id="platforms" value="Freelance & Data Service Platforms" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="80" width="320" height="700" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pl1" value="Upwork / Fiverr" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="platforms">
+          <mxGeometry x="30" y="40" width="240" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pl2" value="Freelancer / Guru" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="platforms">
+          <mxGeometry x="30" y="100" width="240" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pl3" value="PeoplePerHour / Toptal" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="platforms">
+          <mxGeometry x="30" y="160" width="240" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pl4" value="Clickworker / Appen" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="platforms">
+          <mxGeometry x="30" y="220" width="240" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pl5" value="Scale AI / MTurk" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="platforms">
+          <mxGeometry x="30" y="280" width="240" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pl6" value="IndiaMART / TradeIndia" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="platforms">
+          <mxGeometry x="30" y="340" width="240" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pl7" value="Clutch / GoodFirms" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="platforms">
+          <mxGeometry x="30" y="400" width="240" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pl8" value="Bark / Hubstaff Talent" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="platforms">
+          <mxGeometry x="30" y="460" width="240" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pl9" value="Kolabtree / Labelbox" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="platforms">
+          <mxGeometry x="30" y="520" width="240" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Connections -->
+        <mxCell id="e1" edge="1" parent="1" source="user" target="claude" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e2" edge="1" parent="1" source="claude" target="paperclip" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e3" edge="1" parent="1" source="paperclip" target="ai" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e4" edge="1" parent="1" source="ai" target="db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e5" value="Automated Bidding & Messaging" edge="1" parent="1" source="paperclip" target="platforms" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=3;strokeColor=#ff0000;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

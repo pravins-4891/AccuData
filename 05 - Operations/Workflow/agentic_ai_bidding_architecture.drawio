@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="agentic-ai-bidding-platform" name="Agentic AI Bidding Architecture">
+    <mxGraphModel dx="1373" dy="877" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="PSjdwM7FPZlL8yZ15o8i-1" edge="1" parent="1" source="user1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;curved=1;" target="claude1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="user1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" value="Business User / Admin&#xa;- Configure services&#xa;- Monitor bids&#xa;- Review contracts" vertex="1">
+          <mxGeometry height="110" width="220" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="PSjdwM7FPZlL8yZ15o8i-2" edge="1" parent="1" source="claude1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;curved=1;" target="paperclip1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="claude1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=15;fontStyle=1;" value="Claude Code Orchestrator&#xa;&#xa;- Workflow Control&#xa;- Prompt Engineering&#xa;- Task Scheduling&#xa;- Multi-Agent Coordination" vertex="1">
+          <mxGeometry height="150" width="260" x="40" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="PSjdwM7FPZlL8yZ15o8i-3" edge="1" parent="1" source="paperclip1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;curved=1;" target="ai1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="paperclip1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;" value="Paperclip Browser Automation Layer&#xa;&#xa;- Browser Sessions&#xa;- CAPTCHA Handling&#xa;- Login Automation&#xa;- Web Navigation&#xa;- Form Submission" vertex="1">
+          <mxGeometry height="170" width="300" x="450" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="ai1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;" value="AI Decision Engine&#xa;&#xa;- Bid Scoring&#xa;- Proposal Generation&#xa;- Cost Estimation&#xa;- Opportunity Matching&#xa;- Risk Analysis" vertex="1">
+          <mxGeometry height="170" width="280" x="880" y="460" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

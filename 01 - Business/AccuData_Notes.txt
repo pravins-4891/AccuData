@@ -1,0 +1,26 @@
+AccuData Services is a data entry and digital documentation company providing cost-effective, high-accuracy data management solutions to businesses, startups, and professionals. Our services help clients digitise, organise, and maintain their business data, allowing them to focus on core operations and decision-making.
+
+Below are the Services Offered
+•	Data Entry Services (manual & AI-assisted digital entry)
+•	Data Cleaning & Formatting
+•	Data Conversion (PDFs, images, Excel, Word)
+•	Image & Document Processing (OCR-based extraction)
+•	Automated Workflow Management via Claude Cowork & n8n
+•	Data Annotation for AI/ML Projects (future offering)
+•	AI-Ready Training Dataset Preparation
+
+I need to create an enterprise website for my business named AccuData which is an "AI-Powered Data Entry & Digital Documentation"
+
+i have purchased the domain from godaddy & below are the credentials : 
+
+un: accudata1984
+
+pwd: Tech@4891#
+
+
+
+Also there are some sample webpages that have saved in the below path : C:\Pravin\AI Projects\AccuData Project\Website Design Template
+
+
+
+Can you generate a website based on the above designs. The document folder has the business proposal and the marketplace information that i am planning to login as the next step.
